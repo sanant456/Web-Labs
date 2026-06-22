@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Map Example</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            margin: auto;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        img {
+            border: 3px solid #333;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+
+        .note {
+            margin-top: 15px;
+            color: darkred;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Image Map Navigation Web Page</h1>
+
+        <p>
+            Click different regions of the image to navigate to different websites.
+        </p>
+
+           <!-- Image with Image Map -->
+           <img src="India Map.png"
+               alt="India Map"
+             usemap="#imagemap"
+             width="700">
+
+          <!-- Image Map Definition -->
+          <map name="imagemap">
+            <area shape="poly"
+                coords="140,80,420,80,500,230,490,300,175,300"
+                href="https://en.wikipedia.org/wiki/Northern_India"
+                alt="North India"
+                target="_blank">
+            <area shape="poly"
+                coords="80,260,250,270,290,510,90,530"
+                href="https://en.wikipedia.org/wiki/Western_India"
+                alt="West India"
+                target="_blank">
+            <area shape="poly"
+                coords="460,260,680,260,680,540,430,540"
+                href="https://en.wikipedia.org/wiki/Eastern_India"
+                alt="East India"
+                target="_blank">
+            <area shape="poly"
+                coords="180,530,510,530,620,1320,110,1320"
+                href="https://en.wikipedia.org/wiki/Southern_India"
+                alt="South India"
+                target="_blank">
+            <area shape="poly"
+                coords="250,260,470,260,520,520,250,520"
+                href="https://en.wikipedia.org/wiki/Central_India"
+                alt="Central India"
+                target="_blank">
+          </map>
+
+        <p class="note">
+            This map now uses broad India regions for clickable areas. Exact state-level coordinates can be refined further if needed.
+        </p>
+
+    </div>
+
+</body>
+</html>

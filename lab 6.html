@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Methods Demo</title>
+    
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .internal-section {
+            background-color: #e3f2fd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+    </style>
+    
+    <!-- External CSS (create styles.css file) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>CSS Methods Demonstration</h1>
+    
+    <!-- Inline CSS -->
+    <div style="background-color: #fff3e0; padding: 20px; margin: 15px 0; border-radius: 5px;">
+        <h2 style="color: #e65100;">Inline CSS</h2>
+        <p>Styles applied directly to HTML elements using the style attribute.</p>
+    </div>
+    
+    <!-- Internal CSS -->
+    <div class="internal-section">
+        <h2>Internal CSS</h2>
+        <p>Styles defined in the &lt;style&gt; tag within the HTML document.</p>
+    </div>
+    
+    <!-- External CSS -->
+    <div class="external-section">
+        <h2>External CSS</h2>
+        <p>Styles defined in a separate CSS file and linked to HTML.</p>
+    </div>
+</body>
+</html>

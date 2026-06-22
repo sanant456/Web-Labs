@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JavaScript Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 24px;
+            color: #16202a;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(rgba(238, 244, 250, 0.92), rgba(238, 244, 250, 0.92)),
+                url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1800&q=80") center / cover;
+        }
+
+        .calculator {
+            width: min(100%, 390px);
+            border: 1px solid #d1dbe8;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 24px 60px rgba(22, 32, 42, 0.18);
+        }
+
+        .calculator-header {
+            padding: 24px;
+            color: #ffffff;
+            background: #1d4ed8;
+        }
+
+        .calculator-header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+        }
+
+        .calculator-header p {
+            margin: 8px 0 0;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+        }
+
+        .display {
+            padding: 18px 20px;
+            text-align: right;
+            background: #111827;
+        }
+
+        .history {
+            min-height: 24px;
+            color: #9ca3af;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .current {
+            min-height: 52px;
+            color: #ffffff;
+            font-size: 2.45rem;
+            font-weight: 800;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 18px;
+            background: #f8fafc;
+        }
+
+        button {
+            min-height: 58px;
+            border: 1px solid #d1dbe8;
+            border-radius: 8px;
+            color: #16202a;
+            background: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            background: #eef4ff;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .operator {
+            color: #ffffff;
+            background: #0f766e;
+            border-color: #0f766e;
+        }
+
+        .operator:hover {
+            background: #115e59;
+        }
+
+        .utility {
+            color: #ffffff;
+            background: #475569;
+            border-color: #475569;
+        }
+
+        .utility:hover {
+            background: #334155;
+        }
+
+        .danger {
+            color: #ffffff;
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
+        .danger:hover {
+            background: #b91c1c;
+        }
+
+        .equals {
+            color: #ffffff;
+            background: #f97316;
+            border-color: #f97316;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background: #ea580c;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        .note {
+            padding: 0 18px 18px;
+            color: #64748b;
+            background: #f8fafc;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="calculator">
+        <section class="calculator-header">
+            <h1>Simple Calculator</h1>
+            <p>Built with HTML, CSS, and JavaScript</p>
+        </section>
+
+        <section class="display" aria-live="polite">
+            <div class="history" id="historyDisplay"></div>
+            <div class="current" id="currentDisplay">0</div>
+        </section>
+
+        <section class="keys">
+            <button class="danger" type="button" data-action="clear">AC</button>
+            <button class="utility" type="button" data-action="delete">DEL</button>
+            <button class="utility" type="button" data-action="percent">%</button>
+            <button class="operator" type="button" data-operator="/">/</button>
+
+            <button type="button" data-number="7">7</button>
+            <button type="button" data-number="8">8</button>
+            <button type="button" data-number="9">9</button>
+            <button class="operator" type="button" data-operator="*">x</button>
+
+            <button type="button" data-number="4">4</button>
+            <button type="button" data-number="5">5</button>
+            <button type="button" data-number="6">6</button>
+            <button class="operator" type="button" data-operator="-">-</button>
+
+            <button type="button" data-number="1">1</button>
+            <button type="button" data-number="2">2</button>
+            <button type="button" data-number="3">3</button>
+            <button class="operator" type="button" data-operator="+">+</button>
+
+            <button class="zero" type="button" data-number="0">0</button>
+            <button type="button" data-number=".">.</button>
+            <button class="equals" type="button" data-action="calculate">=</button>
+        </section>
+
+        <p class="note">Keyboard supported: numbers, +, -, *, /, Enter, Backspace, Escape.</p>
+    </main>
+
+    <script>
+        const currentDisplay = document.getElementById("currentDisplay");
+        const historyDisplay = document.getElementById("historyDisplay");
+        const buttons = document.querySelectorAll("button");
+
+        let currentValue = "0";
+        let previousValue = "";
+        let selectedOperator = "";
+        let shouldResetDisplay = false;
+
+        function updateDisplay() {
+            currentDisplay.textContent = currentValue;
+            historyDisplay.textContent = previousValue && selectedOperator
+                ? previousValue + " " + selectedOperator
+                : "";
+        }
+
+        function inputNumber(number) {
+            if (number === "." && currentValue.includes(".")) {
+                return;
+            }
+
+            if (currentValue === "0" || shouldResetDisplay) {
+                currentValue = number === "." ? "0." : number;
+                shouldResetDisplay = false;
+            } else {
+                currentValue += number;
+            }
+
+            updateDisplay();
+        }
+
+        function chooseOperator(operator) {
+            if (selectedOperator && !shouldResetDisplay) {
+                calculate();
+            }
+
+            previousValue = currentValue;
+            selectedOperator = operator;
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (!selectedOperator || previousValue === "") {
+                return;
+            }
+
+            const previous = parseFloat(previousValue);
+            const current = parseFloat(currentValue);
+            let result;
+
+            if (selectedOperator === "+") {
+                result = previous + current;
+            } else if (selectedOperator === "-") {
+                result = previous - current;
+            } else if (selectedOperator === "*") {
+                result = previous * current;
+            } else if (selectedOperator === "/") {
+                if (current === 0) {
+                    currentValue = "Error";
+                    previousValue = "";
+                    selectedOperator = "";
+                    shouldResetDisplay = true;
+                    updateDisplay();
+                    return;
+                }
+                result = previous / current;
+            }
+
+            currentValue = String(parseFloat(result.toFixed(10)));
+            previousValue = "";
+            selectedOperator = "";
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function clearCalculator() {
+            currentValue = "0";
+            previousValue = "";
+            selectedOperator = "";
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function deleteNumber() {
+            if (shouldResetDisplay || currentValue === "Error") {
+                currentValue = "0";
+                shouldResetDisplay = false;
+            } else if (currentValue.length === 1) {
+                currentValue = "0";
+            } else {
+                currentValue = currentValue.slice(0, -1);
+            }
+
+            updateDisplay();
+        }
+
+        function convertToPercent() {
+            if (currentValue === "Error") {
+                return;
+            }
+
+            currentValue = String(parseFloat(currentValue) / 100);
+            updateDisplay();
+        }
+
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => {
+                if (button.dataset.number) {
+                    inputNumber(button.dataset.number);
+                } else if (button.dataset.operator) {
+                    chooseOperator(button.dataset.operator);
+                } else if (button.dataset.action === "calculate") {
+                    calculate();
+                } else if (button.dataset.action === "clear") {
+                    clearCalculator();
+                } else if (button.dataset.action === "delete") {
+                    deleteNumber();
+                } else if (button.dataset.action === "percent") {
+                    convertToPercent();
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (/^[0-9.]$/.test(event.key)) {
+                inputNumber(event.key);
+            } else if (["+", "-", "*", "/"].includes(event.key)) {
+                chooseOperator(event.key);
+            } else if (event.key === "Enter" || event.key === "=") {
+                event.preventDefault();
+                calculate();
+            } else if (event.key === "Backspace") {
+                deleteNumber();
+            } else if (event.key === "Escape") {
+                clearCalculator();
+            } else if (event.key === "%") {
+                convertToPercent();
+            }
+        });
+    </script>
+</body>
+</html>

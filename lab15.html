@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 15 - Java Servlet Session Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px;
+            color: #182230;
+            background: #f4f7fb;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            width: min(100%, 920px);
+            margin: 0 auto;
+        }
+
+        .hero,
+        .section {
+            border: 1px solid #d7e0ea;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 14px 40px rgba(24, 34, 48, 0.1);
+        }
+
+        .hero {
+            padding: 34px;
+            margin-bottom: 22px;
+        }
+
+        .section {
+            padding: 26px;
+            margin-bottom: 18px;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            line-height: 1;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+        }
+
+        p,
+        li {
+            color: #4b5d73;
+            line-height: 1.65;
+        }
+
+        code,
+        pre {
+            border-radius: 8px;
+            background: #101828;
+            color: #e5edf7;
+            font-family: Consolas, Monaco, monospace;
+        }
+
+        code {
+            padding: 3px 6px;
+        }
+
+        pre {
+            overflow-x: auto;
+            padding: 16px;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="hero">
+            <h1>Java Servlet Session Management</h1>
+            <p>
+                The Java Servlet implementation for this lab is available in
+                <code>lab15-session-jsp</code>. All pages are rendered from Java code,
+                including login, navigation, session validation, cookies, theme preference,
+                and logout.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Run the Project</h2>
+            <pre>cd lab15-session-jsp
+mvn jetty:run</pre>
+            <p>
+                Open <code>http://localhost:8080/lab15-session-jsp/</code>. You can also run
+                <code>mvn package</code> and deploy <code>target/lab15-session-jsp.war</code>
+                to Apache Tomcat 10 or newer.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Implemented Files</h2>
+            <ul>
+                <li><code>LoginServlet.java</code> creates the session and stores cookies.</li>
+                <li><code>DashboardServlet.java</code> and <code>ProfileServlet.java</code> protect pages with session checks.</li>
+                <li><code>ThemeServlet.java</code> stores a selected theme in a cookie.</li>
+                <li><code>LogoutServlet.java</code> invalidates the session and clears the theme cookie.</li>
+                <li><code>HtmlRenderer.java</code> generates the HTML, CSS, forms, and navigation in Java.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

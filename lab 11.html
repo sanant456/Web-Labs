@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Implementation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f2937;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(rgba(245, 247, 250, 0.9), rgba(245, 247, 250, 0.9)),
+                url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80") center / cover;
+        }
+
+        .ajax-box {
+            width: min(100%, 620px);
+            border: 1px solid #d7dee8;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 22px 54px rgba(31, 41, 55, 0.18);
+        }
+
+        .header {
+            padding: 24px;
+            color: #ffffff;
+            background: #0f766e;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.7rem;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.98rem;
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        button {
+            width: 100%;
+            min-height: 48px;
+            border: 0;
+            border-radius: 8px;
+            color: #ffffff;
+            background: #2563eb;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.75;
+            transform: none;
+        }
+
+        .status {
+            margin: 18px 0;
+            padding: 12px 14px;
+            border-left: 4px solid #2563eb;
+            color: #475569;
+            background: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .result {
+            display: grid;
+            gap: 12px;
+        }
+
+        .row {
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 4px;
+            color: #64748b;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .value {
+            color: #111827;
+            font-size: 1rem;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="ajax-box">
+        <section class="header">
+            <h1>AJAX Program</h1>
+            <p>Fetch user data from a server without reloading the page.</p>
+        </section>
+
+        <section class="content">
+            <button type="button" id="loadButton">Load Data Using AJAX</button>
+            <div class="status" id="status">Click the button to send an AJAX request.</div>
+
+            <div class="result" id="result">
+                <div class="row">
+                    <span class="label">Name</span>
+                    <span class="value">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Email</span>
+                    <span class="value">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">City</span>
+                    <span class="value">-</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const loadButton = document.getElementById("loadButton");
+        const statusBox = document.getElementById("status");
+        const resultBox = document.getElementById("result");
+
+        function showUser(user) {
+            resultBox.innerHTML = `
+                <div class="row">
+                    <span class="label">Name</span>
+                    <span class="value">${user.name}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Email</span>
+                    <span class="value">${user.email}</span>
+                </div>
+                <div class="row">
+                    <span class="label">City</span>
+                    <span class="value">${user.address.city}</span>
+                </div>
+            `;
+        }
+
+        function loadDataUsingAjax() {
+            const xhr = new XMLHttpRequest();
+
+            loadButton.disabled = true;
+            statusBox.textContent = "Sending AJAX request...";
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    loadButton.disabled = false;
+
+                    if (xhr.status === 200) {
+                        const user = JSON.parse(xhr.responseText);
+                        showUser(user);
+                        statusBox.textContent = "Data loaded successfully without refreshing the page.";
+                    } else {
+                        statusBox.textContent = "Unable to load data. Please try again.";
+                    }
+                }
+            };
+
+            xhr.open("GET", "https://jsonplaceholder.typicode.com/users/1", true);
+            xhr.send();
+        }
+
+        loadButton.addEventListener("click", loadDataUsingAjax);
+    </script>
+</body>
+</html>

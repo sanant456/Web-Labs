@@ -1,0 +1,48 @@
+/* External CSS for lab 6.html */
+
+/* External section styling */
+.external-section {
+    background-color: #f3e5f5;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 5px;
+    border-left: 4px solid #7b1fa2;
+}
+
+.external-section h2 {
+    color: #7b1fa2;
+    margin-top: 0;
+}
+
+.external-section p {
+    color: #424242;
+    line-height: 1.6;
+}
+
+/* General styles */
+h1 {
+    color: #1a237e;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Additional styling for consistency */
+div[style*="background-color"] h2 {
+    margin-top: 0;
+}
+
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}

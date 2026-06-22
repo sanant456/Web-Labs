@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4 - Student Record Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 24px 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.9rem;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      opacity: 0.9;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 28px;
+    }
+
+    .content form,
+    .summary {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .content form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .content form input[type="text"],
+    .content form input[type="email"],
+    .content form input[type="date"],
+    .content form input[type="tel"],
+    .content form select,
+    .content form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .content form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group.inline {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .field-group.inline label {
+      margin-bottom: 0;
+    }
+
+    .field-group.inline input[type="radio"],
+    .field-group.inline input[type="checkbox"] {
+      margin-right: 8px;
+    }
+
+    .field-group .option-label {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .actions input[type="submit"],
+    .actions input[type="reset"] {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .actions input[type="submit"] {
+      background: #2563eb;
+      color: white;
+    }
+
+    .actions input[type="reset"] {
+      background: #e2e8f0;
+      color: #1f2937;
+    }
+
+    .summary h2 {
+      margin-top: 0;
+      color: #1f4e79;
+    }
+
+    .summary p {
+      margin: 0 0 10px;
+      line-height: 1.6;
+    }
+
+    .summary ul {
+      padding-left: 1.2rem;
+    }
+
+    .summary .empty-message {
+      color: #475569;
+      font-style: italic;
+    }
+
+    @media (max-width: 880px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Student Registration Form</h1>
+      <p>Complete the fields and view the student record summary instantly.</p>
+    </header>
+    <div class="content">
+      <form id="studentForm">
+        <div class="field-group">
+          <label for="name">Student Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter full name" required>
+        </div>
+        <div class="field-group">
+          <label for="roll">Roll Number</label>
+          <input type="text" id="roll" name="roll" placeholder="Enter roll number" required>
+        </div>
+        <div class="field-group inline">
+          <div style="flex:1; min-width: 180px;">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          <div style="flex:1; min-width: 180px;">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" placeholder="123-456-7890" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Gender</label>
+          <label class="option-label"><input type="radio" name="gender" value="Male" required>Male</label>
+          <label class="option-label"><input type="radio" name="gender" value="Female">Female</label>
+          <label class="option-label"><input type="radio" name="gender" value="Other">Other</label>
+        </div>
+        <div class="field-group">
+          <label for="branch">Branch</label>
+          <select id="branch" name="branch" required>
+            <option value="" disabled selected>Select branch</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Year</label>
+          <select id="year" name="year" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Fourth Year">Fourth Year</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Subjects Enrolled</label>
+          <label class="option-label"><input type="checkbox" name="subject" value="Web Technology">Web Technology</label>
+          <label class="option-label"><input type="checkbox" name="subject" value="Data Structures">Data Structures</label>
+          <label class="option-label"><input type="checkbox" name="subject" value="Operating Systems">Operating Systems</label>
+          <label class="option-label"><input type="checkbox" name="subject" value="Database Systems">Database Systems</label>
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="student@email.com" required>
+        </div>
+        <div class="field-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" placeholder="Enter address" required></textarea>
+        </div>
+        <div class="actions">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Clear">
+        </div>
+      </form>
+      <div class="summary" id="summary">
+        <h2>Student Record Summary</h2>
+        <p class="empty-message">Complete the form and click Submit to see the record here.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const summary = document.getElementById('summary');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const selectedSubjects = formData.getAll('subject');
+      const gender = formData.get('gender');
+
+      let html = `
+        <p><strong>Name:</strong> ${formData.get('name')}</p>
+        <p><strong>Roll Number:</strong> ${formData.get('roll')}</p>
+        <p><strong>Date of Birth:</strong> ${formData.get('dob')}</p>
+        <p><strong>Mobile:</strong> ${formData.get('mobile')}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>Branch:</strong> ${formData.get('branch')}</p>
+        <p><strong>Year:</strong> ${formData.get('year')}</p>
+        <p><strong>Email:</strong> ${formData.get('email')}</p>
+        <p><strong>Address:</strong> ${formData.get('address')}</p>
+        <p><strong>Subjects:</strong> ${selectedSubjects.length ? selectedSubjects.join(', ') : 'None selected'}</p>
+      `;
+      summary.innerHTML = '<h2>Student Record Summary</h2>' + html;
+    });
+
+    form.addEventListener('reset', function() {
+      summary.innerHTML = '<h2>Student Record Summary</h2><p class="empty-message">Complete the form and click Submit to see the record here.</p>';
+    });
+  </script>
+</body>
+</html>

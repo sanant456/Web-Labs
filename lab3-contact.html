@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Content</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 36px;
+            color: #1f2937;
+            font-family: Arial, Helvetica, sans-serif;
+            background: white;
+        }
+
+        h1 {
+            color: #1f4e79;
+        }
+
+        form {
+            max-width: 520px;
+            padding: 24px;
+            border: 2px solid #dbeafe;
+            border-radius: 8px;
+            background: #f8fbff;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border: 1px solid #b7c6d8;
+            border-radius: 6px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 11px 18px;
+            color: white;
+            font-weight: bold;
+            border: 0;
+            border-radius: 6px;
+            background: #2563eb;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Contact Form</h1>
+    <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

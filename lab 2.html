@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anant Singh – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f0e8;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --accent: #b5451b;
+    --accent2: #d4763b;
+    --line: #e0d8cc;
+    --tag-bg: #f0e9de;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding: 48px 52px 36px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'AS';
+    position: absolute;
+    right: -10px;
+    top: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  header h1 span {
+    color: var(--accent2);
+  }
+
+  .tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .contact-list {
+    list-style: none;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-list li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+
+  .contact-list li a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  .contact-list li a:hover { text-decoration: underline; }
+
+  /* ── BODY LAYOUT ── */
+  .body-wrap {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    background: var(--card);
+    border-radius: 0 0 16px 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+  }
+
+  .main-col {
+    padding: 40px 44px;
+    border-right: 1px solid var(--line);
+  }
+
+  .side-col {
+    padding: 40px 28px;
+    background: #faf7f3;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 38px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-style: italic;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent2);
+  }
+
+  /* ── ENTRY ── */
+  .entry { margin-bottom: 24px; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .entry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .entry-subtitle {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .entry-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .entry ul {
+    padding-left: 16px;
+    margin-top: 6px;
+  }
+
+  .entry ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    line-height: 1.55;
+  }
+
+  .entry ul li::marker { color: var(--accent2); }
+
+  /* ── SKILLS ── */
+  .skill-group { margin-bottom: 16px; }
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .tag:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ── CERTS ── */
+  .cert-item {
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    line-height: 1.4;
+  }
+  .cert-item:last-child { border-bottom: none; }
+  .cert-item strong { color: var(--ink); display: block; font-weight: 600; }
+
+  /* ── ACHIEVEMENTS ── */
+  .ach-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .ach-item::before {
+    content: '★';
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── EDUCATION SIDE ── */
+  .edu-item { margin-bottom: 18px; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-degree {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 2px 0;
+  }
+  .edu-year {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header   { animation: fadeUp 0.5s ease both; }
+  .main-col { animation: fadeUp 0.5s 0.15s ease both; }
+  .side-col { animation: fadeUp 0.5s 0.25s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    header { grid-template-columns: 1fr; padding: 32px 28px 28px; }
+    .contact-list { text-align: left; }
+    header h1 { font-size: 2.2rem; }
+    .body-wrap { grid-template-columns: 1fr; }
+    .main-col { border-right: none; border-bottom: 1px solid var(--line); padding: 28px 24px; }
+    .side-col { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>Anant <span>Singh</span></h1>
+      <p class="tagline">Computer Science &amp; Engineering · B.Tech 2027</p>
+    </div>
+    <ul class="contact-list">
+      <li>+91 9752146879</li>
+      <li><a href="mailto:sanant321@gmail.com">sanant321@gmail.com</a></li>
+      <li><a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#">LeetCode</a></li>
+    </ul>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-wrap">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- Summary -->
+      <div class="section">
+        <div class="section-title">Profile</div>
+        <p class="summary-text">
+          Computer Science student with knowledge of Data Structures, Java, Python, and software development fundamentals. Interested in building scalable applications, data-driven solutions, and improving practical engineering skills through real-world projects and collaborative environments.
+        </p>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <div class="section-title">Experience</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">NASA Space Apps Challenge</div>
+            <span class="entry-date">Sep 2025</span>
+          </div>
+          <div class="entry-subtitle">UI/UX Designer · Figma Prototype</div>
+          <ul>
+            <li>Designed a space-themed UI for an AI-based exoplanet detection platform using NASA datasets.</li>
+            <li>Created interactive prototypes in Figma with a focus on accessibility and user experience.</li>
+            <li>Collaborated with team members to deliver a working prototype during the hackathon.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Appalto Electronics Pvt. Ltd.</div>
+            <span class="entry-date">Jun – Aug 2023</span>
+          </div>
+          <div class="entry-subtitle">Assistant Technician</div>
+          <ul>
+            <li>Assisted in testing, troubleshooting, and maintenance of electronic systems.</li>
+            <li>Worked on hardware diagnostics and component-level debugging.</li>
+            <li>Gained practical exposure to technical documentation and repair workflows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <div class="section-title">Project</div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Job Market Analysis &amp; Skills Gap Detection</div>
+            <span class="entry-date">Jan – Mar 2025</span>
+          </div>
+          <div class="entry-subtitle">GitHub · Live Demo</div>
+          <ul>
+            <li>Analyzed job market datasets to identify in-demand technical skills and hiring trends.</li>
+            <li>Performed data preprocessing, exploratory analysis, and visualization for sector-wise skill demand.</li>
+            <li>Generated insights on emerging technologies and skill gaps to support career planning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="section">
+        <div class="section-title">Achievements</div>
+        <div class="ach-item">Participated in the NASA International Space Apps Challenge 2025.</div>
+        <div class="ach-item">Regularly solve DSA problems on LeetCode to improve algorithmic skills.</div>
+        <div class="ach-item">Active participant in peer-learning communities and technical workshops.</div>
+      </div>
+
+    </div>
+
+    <!-- SIDE COLUMN -->
+    <div class="side-col">
+
+      <!-- Education -->
+      <div class="section">
+        <div class="section-title">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-degree">B.Tech – Computer Science &amp; Engineering</div>
+          <div class="edu-school">Galgotias University, Greater Noida</div>
+          <div class="edu-year">Aug 2023 – May 2027</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Senior Secondary (ISC)</div>
+          <div class="edu-school">Christian English College, Chhatarpur</div>
+          <div class="edu-year">Apr 2021 – Jun 2022</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Secondary School (ICSE)</div>
+          <div class="edu-school">Sacred Heart Convent High School, Khajuraho</div>
+          <div class="edu-year">Apr 2019 – Mar 2020</div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="section">
+        <div class="section-title">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-label">Languages</div>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">C</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Frameworks</div>
+          <div class="tags">
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">OpenCV</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Web</div>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Cloud &amp; DB</div>
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">GCP</span>
+            <span class="tag">Vercel</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Tools</div>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Figma</span>
+            <span class="tag">IntelliJ</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Concepts</div>
+          <div class="tags">
+            <span class="tag">DSA</span>
+            <span class="tag">OOP</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">Networks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="section">
+        <div class="section-title">Certifications</div>
+
+        <div class="cert-item">
+          <strong>AWS Academy Graduate</strong>Cloud Foundations
+        </div>
+        <div class="cert-item">
+          <strong>Oracle Academy</strong>Database Design
+        </div>
+        <div class="cert-item">
+          <strong>GUVI HCL Tech</strong>Java Programming, Python &amp; DSA
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
